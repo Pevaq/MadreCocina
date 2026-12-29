@@ -7,7 +7,7 @@ Setup desde cero: ver `README.md`. Este archivo es el contexto vivo del proyecto
 ## Arquitectura
 
 - **Frontend**: SPA Vite + React, sin router (hash `#/admin` en `src/main.jsx`). Publicada en GitHub Pages vía `.github/workflows/deploy.yml` en cada push a `main`.
-  - `src/Shop.jsx`: catálogo, carrito, checkout, pantalla de confirmación (datos de transferencia + botón de WhatsApp) y botón flotante de WhatsApp.
+  - `src/Shop.jsx`: catálogo, carrito, checkout, pantalla de confirmación (datos de transferencia + botón de WhatsApp).
   - `src/admin/`: login + módulos Pedidos (Pendientes / Finalizados con CSV), Gestión (Productos / Categorías) y Ajustes.
 - **Supabase** (proyecto `ulazrwdhhxzimszjhpoz`): Postgres + Auth + Storage (bucket `products`). Esquema en `supabase/schema.sql`.
 - **Función `place-order`** (`supabase/functions/place-order`): único punto de entrada de pedidos. Recalcula precios desde la DB, valida fecha mínima, inserta con service role y manda email por Resend.
