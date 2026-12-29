@@ -332,7 +332,16 @@ function Done({ order, settings, onBack }) {
     <main className="page done">
       <img src="chef.svg" alt="" width="358" height="601" />
       <h1 ref={title} tabIndex={-1}>¡Recibimos tu pedido!</h1>
-      <p>Es para el <strong>{date}</strong>. Total: <strong>{money(order.total)}</strong>.</p>
+      {/* The order as a receipt: what she has to transfer sits right above the alias. */}
+      <div className="card receipt">
+        <p className="when">Entrega: <strong>{date}</strong></p>
+        <ul>
+          {order.items.map((l, i) => (
+            <li key={i}><span>{l.qty} × {lineName(l)}</span><span>{money(l.price * l.qty)}</span></li>
+          ))}
+        </ul>
+        <p className="sum"><strong>Total</strong><strong>{money(order.total)}</strong></p>
+      </div>
       {alias && (
         <>
           <p>Para confirmarlo, transferí el total a este alias:</p>
