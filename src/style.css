@@ -144,9 +144,6 @@ button.icon.delete:hover { color: var(--danger); }
 .settings input[type=time] { width: 150px; }
 
 /* WhatsApp: pill in brand red with the cookie doodle; moves up when the cart bar is showing. */
-.wa-float { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgb(44 44 45 / .25); }
-.wa-float.up { bottom: calc(84px + env(safe-area-inset-bottom)); }
-.wa-float img { width: 44px; height: 44px; padding: 6px; border-radius: 50%; background: var(--on-accent); }
 
 /* Backoffice orders: grouped by delivery day, each card opens its detail. */
 .day h3 { font-size: .9rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 24px 0 8px; }
@@ -269,7 +266,6 @@ label.file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px;
   .sheet { align-items: center; padding: 24px; }
   .sheet form, .sheet .panel { border-radius: 18px; padding: 24px; max-height: calc(100vh - 48px); box-shadow: 0 20px 60px rgb(44 44 45 / .3); }
   .cart-bar { left: 50%; right: auto; width: 360px; transform: translateX(-50%); bottom: 24px; }
-  .wa-float, .wa-float.up { right: 24px; bottom: 24px; }
 }
 @media (min-width: 900px) {
   .day { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
@@ -287,7 +283,6 @@ label.file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px;
 .side .total { padding: 12px 0 20px; }
 .side form > button:last-child { width: 100%; min-height: 52px; }
 .side form > .row:first-child { margin-bottom: 8px; }
-.with-side .wa-float { right: calc(340px + 24px); }
 @media (prefers-reduced-motion: reduce) { .shop, .side { transition: none; animation: none; } }
 
 /* Anti-bot: honeypot off-screen (not display:none, some bots skip those) and the Turnstile widget. */

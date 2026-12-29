@@ -60,7 +60,7 @@ export default function Settings() {
       <section className="box">
         <h3>WhatsApp</h3>
         <label>Número (54 + 9 + código de área sin 0 + número sin 15, ej. 5492477123456)<input type="tel" value={s.whatsapp_number ?? ''} onChange={(e) => setS({ ...s, whatsapp_number: e.target.value })} /></label>
-        <label className="check"><input type="checkbox" checked={s.whatsapp_on} onChange={(e) => setS({ ...s, whatsapp_on: e.target.checked })} /> Mostrar WhatsApp al cliente (botón flotante y al confirmar el pedido)</label>
+        <label className="check"><input type="checkbox" checked={s.whatsapp_on} onChange={(e) => setS({ ...s, whatsapp_on: e.target.checked })} /> Mostrar WhatsApp al cliente al confirmar el pedido</label>
         <label>Mensaje de pedido listo
           <textarea rows={7} value={msgText} onChange={(e) => setS({ ...s, ready_message: e.target.value })} />
         </label>

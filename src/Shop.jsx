@@ -50,7 +50,6 @@ export default function Shop() {
 
   const shown = products.filter((p) => !category || p.category_id === category)
   const count = cart.reduce((n, l) => n + l.qty, 0)
-  const wa = whatsapp(settings)
   // Desktop: the order lives in a sidebar next to the catalog instead of a dialog.
   const side = wide && count > 0
   const checkoutProps = { cart, setCart, cutoff: settings?.order_cutoff, off: settings, onStale: loadProducts, onClose: () => setCheckout(false), onDone: (order) => { setCart([]); setCheckout(false); setDone(order); loadProducts() } }
@@ -60,7 +59,7 @@ export default function Shop() {
       <main className="page">
         <header className="brand"><h1><img src="logo.svg" alt={settings?.store_name ?? 'Madre'} width="820" height="444" /></h1></header>
         {settings?.off_to >= todayIn() && (
-          <p className="notice">Del <strong>{longDate(settings.off_from)}</strong> al <strong>{longDate(settings.off_to)}</strong> no hacemos entregas ni preparamos pedidos. Podés pedir igual para antes o para después.</p>
+          <p className="notice">Nos tomamos unos días de descanso del <strong>{longDate(settings.off_from)}</strong> al <strong>{longDate(settings.off_to)}</strong>. Ya podés hacer tu pedido para cuando volvamos.</p>
         )}
         {settings?.show_categories && (
           <nav className="chips">
@@ -84,12 +83,6 @@ export default function Shop() {
       {/* Stays while the dialog is open (behind it, inert) so focus can return to it on close. */}
       {count > 0 && !side && (
         <button className="cart-bar" onClick={() => setCheckout(true)}>Ver pedido ({count})</button>
-      )}
-      {wa && !checkout && (
-        <a className={`wa-float${count > 0 && !side ? ' up' : ''}`} href={wa} target="_blank" rel="noreferrer">
-          <img src="galleta.svg" alt="" width="472" height="476" />
-          WhatsApp
-        </a>
       )}
       {checkout && !side && <Checkout {...checkoutProps} />}
       {side && <Checkout {...checkoutProps} inline />}
